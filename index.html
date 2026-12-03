@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111126">
+<title>Tudo AI Studio</title>
+<style>
+:root{--bg:#0b0b18;--panel:#15152a;--panel2:#20203a;--text:#f6f4ff;--muted:#aaa8c4;--a:#8b5cf6;--b:#22d3ee}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#25204d 0,transparent 34%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 18px 12px;display:flex;align-items:center;justify-content:space-between;max-width:900px;margin:auto}
+.logo{font-weight:850;font-size:25px;letter-spacing:-1px}.logo span{color:#a78bfa}.tag{font-size:11px;color:#b9b5d8;border:1px solid #393657;padding:6px 9px;border-radius:20px}
+main{max-width:900px;margin:auto;padding:10px 16px 40px}.hero{padding:20px 4px 18px}.hero h1{font-size:30px;line-height:1.12;margin:0 0 9px}.hero p{color:var(--muted);margin:0}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 16px}.tab{border:1px solid #34314e;background:var(--panel);color:var(--muted);padding:12px 6px;border-radius:13px;font-weight:700}.tab.active{background:linear-gradient(120deg,#6d3de0,#285d9b);color:white;border-color:transparent}
+.card{background:linear-gradient(160deg,#19192f,#121222);border:1px solid #302e4b;border-radius:18px;padding:17px;margin-bottom:14px;box-shadow:0 12px 35px #0003}
+label{display:block;font-size:13px;color:#d8d4f2;font-weight:650;margin:13px 0 7px}
+textarea,input,select{width:100%;background:#0d0d1b;border:1px solid #393653;border-radius:12px;padding:12px;color:white;font:inherit;outline:none}
+textarea{min-height:104px;resize:vertical}input[type=file]{padding:10px}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+button{border:0;border-radius:12px;padding:13px 15px;color:white;font-weight:750;background:linear-gradient(110deg,var(--a),#4269cf);font:inherit}
+button.secondary{background:#292744;border:1px solid #403d61}button:active{transform:scale(.99)}
+.actions{display:flex;gap:9px;margin-top:14px}.actions button{flex:1}
+.note{font-size:12px;color:#aaa8c4;line-height:1.5;margin-top:10px}
+.preview{min-height:190px;border:1px dashed #4b466c;border-radius:14px;display:grid;place-items:center;text-align:center;padding:12px;color:var(--muted);overflow:hidden}
+.preview img{max-width:100%;max-height:360px;border-radius:10px}
+.hidden{display:none!important}.result{white-space:pre-wrap;background:#0d0d1b;border:1px solid #393653;border-radius:12px;padding:12px;color:#d9d4f4;min-height:70px;margin-top:12px}
+footer{text-align:center;color:#77748f;font-size:11px;padding:12px}
+</style></head>
+<body>
+<header><div class="logo">Tudo <span>AI</span></div><div class="tag">FREE STARTER STUDIO</div></header>
+<main>
+<section class="hero"><h1>Create something<br><span style="color:#a78bfa">wonderful.</span></h1><p>Your creative workspace for images, edits and video ideas.</p></section>
+<nav class="tabs"><button class="tab active" data-tab="image">✦ Image</button><button class="tab" data-tab="edit">▧ Photo Edit</button><button class="tab" data-tab="video">▶ Video</button></nav>
+<section id="image" class="card">
+<h2>✦ Image prompt studio</h2><label for="iprompt">Describe your image</label>
+<textarea id="iprompt" placeholder="Example: A dreamy fantasy castle above the clouds at sunset, cinematic lighting..."></textarea>
+<div class="row"><div><label for="style">Style</label><select id="style"><option>Photorealistic</option><option>Cinematic</option><option>Fantasy art</option><option>Anime</option><option>3D illustration</option><option>Watercolor</option></select></div><div><label for="ratio">Aspect ratio</label><select id="ratio"><option>1:1 Square</option><option>9:16 Portrait</option><option>16:9 Landscape</option><option>3:4 Portrait</option></select></div></div>
+<div class="actions"><button id="makeImage">Build image prompt</button><button class="secondary" id="copyImage">Copy</button></div>
+<div id="imageResult" class="result">Your polished prompt will appear here.</div>
+<p class="note">Free offline mode: this tool prepares prompts; it does not create an AI image without connecting an image-generation model.</p>
+</section>
+<section id="edit" class="card hidden">
+<h2>▧ Photo editor</h2><label for="upload">Choose a photo from your phone</label><input id="upload" type="file" accept="image/*">
+<div class="preview" id="preview">Your photo preview will appear here.</div>
+<label for="filter">Quick filter</label><select id="filter"><option value="none">Original</option><option value="brightness(1.12) contrast(1.06)">Bright & clear</option><option value="contrast(1.18) saturate(1.2)">Vivid</option><option value="grayscale(1)">Black & white</option><option value="sepia(.45)">Warm vintage</option></select>
+<div class="actions"><button id="downloadPhoto">Download edited photo</button></div>
+<p class="note">This basic editor applies a browser filter locally. Your photo stays on your device; advanced AI retouching needs an AI model.</p>
+</section>
+<section id="video" class="card hidden">
+<h2>▶ Video prompt studio</h2><label for="vprompt">Describe the video</label>
+<textarea id="vprompt" placeholder="Example: Slow cinematic camera movement through a glowing forest, leaves gently moving in the breeze..."></textarea>
+<div class="row"><div><label for="duration">Duration idea</label><select id="duration"><option>5 seconds</option><option>10 seconds</option><option>15 seconds</option></select></div><div><label for="vformat">Format</label><select id="vformat"><option>9:16 vertical</option><option>16:9 landscape</option><option>1:1 square</option></select></div></div>
+<div class="actions"><button id="makeVideo">Build video prompt</button><button class="secondary" id="copyVideo">Copy</button></div>
+<div id="videoResult" class="result">Your video prompt will appear here.</div>
+<p class="note">Free offline mode: this prepares a video-generation prompt. Actual video rendering requires a video model and processing credits.</p>
+</section>
+<footer>Tudo AI · Free local starter · No AI credits used</footer>
+</main>
+<script>
+const tabs=[...document.querySelectorAll('.tab')];tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('active',x===t));['image','edit','video'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==t.dataset.tab))}));
+const $=id=>document.getElementById(id);
+function build(id,txt){$(id).textContent=txt}
+$('makeImage').onclick=()=>{let p=$('iprompt').value.trim();build('imageResult',p?`${p}. Style: ${$('style').value}. Aspect ratio: ${$('ratio').value}. High detail, balanced composition, professional lighting.`:'Please enter an image description first.')};
+$('makeVideo').onclick=()=>{let p=$('vprompt').value.trim();build('videoResult',p?`${p}. Duration: ${$('duration').value}. Format: ${$('vformat').value}. Smooth natural motion, consistent subject, stable details, cinematic composition.`:'Please enter a video description first.')};
+async function copy(id){try{await navigator.clipboard.writeText($(id).textContent);alert('Copied!')}catch(e){alert('Select and copy the prompt text.')}}
+$('copyImage').onclick=()=>copy('imageResult');$('copyVideo').onclick=()=>copy('videoResult');
+let photo=null;const preview=$('preview');$('upload').onchange=e=>{let f=e.target.files[0];if(!f)return;if(photo)URL.revokeObjectURL(photo);photo=URL.createObjectURL(f);preview.innerHTML='';let img=new Image();img.src=photo;img.id='photo';preview.appendChild(img)};
+$('filter').onchange=()=>{let img=$('photo');if(img)img.style.filter=$('filter').value};
+$('downloadPhoto').onclick=()=>{let img=$('photo');if(!img){alert('Choose a photo first.');return}let c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;let ctx=c.getContext('2d');ctx.filter=$('filter').value;c.height=img.naturalHeight;ctx.filter=$('filter').value;ctx.drawImage(img,0,0);let a=document.createElement('a');a.download='tudo-ai-edited.png';a.href=c.toDataURL('image/png');a.click()};
+</script></body></html>
